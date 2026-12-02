@@ -109,7 +109,7 @@ const CONTENT = {
       credits: 'Art Direction: Branden Chi | Copy Writing: Branden Chi | Design: Branden Chi | Photography: Branden Chi',
 
       sections: [
-        { title: 'Campaign', text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.' },
+        { title: 'Campaign', text: '' },
         { title: 'Expanding the Campaign', text: 'Frame the Moment doesn\'t stop at the installations. We bring it into people\'s everyday lives through social media and wild postings — traditional media that sits alongside the guerrilla frames and spotlights the precious moments our users have captured on their Go Gen 3.' },
       ],
     },

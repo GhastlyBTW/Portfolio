@@ -1833,17 +1833,23 @@ body.about-active .sidebar-socials {
   opacity: 1;
 }
 
-/* When a section is active, dim everything; then restore the current item */
-.mobile-menu.menu-has-current .mobile-menu-project-link,
-.mobile-menu.menu-has-current .mobile-menu-contact a {
-  opacity: 0.2;
-  pointer-events: none;
+/* When a section is active, dim everything else so the current page stands out.
+   Dimmed links stay clickable so you can jump straight to another project. */
+.mobile-menu.menu-has-current .mobile-menu-project-link {
+  opacity: 0.45;
 }
 
-.mobile-menu.menu-has-current .mobile-menu-project-link.menu-current,
+.mobile-menu.menu-has-current .mobile-menu-project-link:hover {
+  opacity: 0.8;
+}
+
+.mobile-menu.menu-has-current .mobile-menu-project-link.menu-current {
+  opacity: 1;
+}
+
+/* Email, CV, About etc. are never dimmed; the page you are on goes full white */
 .mobile-menu.menu-has-current .mobile-menu-contact a.menu-current {
-  opacity: 0.85;
-  pointer-events: auto;
+  color: var(--text);
 }
 
 .mobile-menu-contact {
@@ -1859,7 +1865,7 @@ body.about-active .sidebar-socials {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -1870,22 +1876,22 @@ body.about-active .sidebar-socials {
 
 .mobile-menu-home-btn {
   background: none;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--text);
   border-radius: 100px;
-  color: rgba(255, 255, 255, 0.25);
+  color: var(--text);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-family: var(--font-body);
   padding: 12px 28px;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
   margin-top: 8px;
 }
 
 .mobile-menu-home-btn:hover {
-  border-color: var(--text);
-  color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
 
 /* ==================== PROJECT INTRO ACCORDION ==================== */
@@ -2842,7 +2848,7 @@ body.detail-active .detail-bottom-bar {
   padding: 12px 28px;
   cursor: pointer;
   margin-top: 32px;
-  transition: border-color 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .overlay-take-home-btn:hover {
@@ -3178,7 +3184,7 @@ body.detail-active .detail-bottom-bar {
   padding: 12px 28px;
   cursor: pointer;
   align-self: flex-start;
-  transition: border-color 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .password-gate-submit:hover {
