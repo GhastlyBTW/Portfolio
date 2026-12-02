@@ -28,9 +28,9 @@ Defined in two parallel arrays — `projects[]` in `main.js` (assets/images) and
 
 | Index | Name | Status |
 | --- | --- | --- |
-| 0 | Detention Watch Network — Through Their Eyes | Public |
-| 1 | Polaroid — Frame the Moment | Public |
-| 2 | Dove — Done with Gentle | Public |
+| 0 | Detention Watch Network: Through Their Eyes | Public |
+| 1 | Polaroid: Frame the Moment | Public |
+| 2 | Dove: Done with Gentle | Public |
 | 3 | Photography: Personal | Public (`PHOTO_PROJECT_INDEX = 3`) |
 
 **Locked projects** require the password `preview` to view. Set in `_GATE_PASSWORD` in `main.js`.

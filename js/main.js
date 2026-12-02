@@ -41,7 +41,7 @@ function findCollectionBySlug(slug) {
 
 // Asset-only project data — all text/copy lives in js/content.js
 const projects = [
-  // 0 — Detention Watch Network — Through Their Eyes
+  // 0 — Detention Watch Network: Through Their Eyes
   {
     thumbnail: 'assets/Detention Watch Network Web Photos/Branden Chi Detention Watch Network Wall Mockup.webp',
     gallery: [
@@ -85,7 +85,7 @@ const projects = [
       ] },
     ],
   },
-  // 1 — Polaroid — Frame the Moment
+  // 1 — Polaroid: Frame the Moment
   {
     thumbnail: 'assets/Polaroid/Branden Chi Polaroid Frame the Moment Park.webp',
     gallery: [
@@ -131,7 +131,7 @@ const projects = [
       ] },
     ],
   },
-  // 2 — Dove — Done with Gentle
+  // 2 — Dove: Done with Gentle
   {
     thumbnail: 'assets/Dove/Branden Chi Dove Guy Biting Soap.webp',   // header: man close-up
     heroAlt: 'Key visual: close-up of a man in silver sunglasses and rings calmly biting into a bar of Dove',
@@ -144,7 +144,7 @@ const projects = [
     ],
     galleryAlts: [
       'Key visual: close-up of a woman in black sunglasses and stiletto nails calmly biting into a bar of Dove',
-      'Three phones showing behind-the-scenes Instagram Reels from the Dove — Done with Gentle shoot',
+      'Three phones showing behind-the-scenes Instagram Reels from the Dove: Done with Gentle shoot',
       'Animation of a bar of Dove being eaten, one bite at a time',
       'Logo-only billboard in New York: close-up of a woman with stiletto nails biting into a bar of Dove',
       'Logo-only billboard in New York: close-up of a man in rings and sunglasses biting into a bar of Dove',
@@ -177,7 +177,7 @@ const FOOTER_SECTIONS = [
     label: 'Work',
     navigate() { transitionTo(() => showIndex()); },
     getFeaturedImage() { return 'assets/Detention Watch Network Web Photos/Branden Chi Detention Watch Network Wall Mockup.webp'; },
-    featuredTitle: 'Detention Watch Network — Through Their Eyes',
+    featuredTitle: 'Detention Watch Network: Through Their Eyes',
     featuredMeta: '01 / 03',
     blocks: [
       { w: '31%', h: '100px' },

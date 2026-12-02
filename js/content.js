@@ -45,7 +45,7 @@ const CONTENT = {
 
     // 0 — Detention Watch Network
     {
-      name: 'Detention Watch Network — Through Their Eyes',
+      name: 'Detention Watch Network: Through Their Eyes',
       shortName: 'DWN',   // used in the bottom nav bar
       category: 'Art Direction | Copy Writing',
       year: '2025',
@@ -89,9 +89,9 @@ const CONTENT = {
       ],
     },
 
-    // 1 — Polaroid — Frame the Moment
+    // 1 — Polaroid: Frame the Moment
     {
-      name: 'Polaroid — Frame the Moment',
+      name: 'Polaroid: Frame the Moment',
       shortName: 'Polaroid',   // used in the bottom nav bar
       category: 'Art Direction | Copy Writing',
       year: '2025',
@@ -116,14 +116,14 @@ const CONTENT = {
 
     // 2 — Dove
     {
-      name: 'Dove — Done with Gentle',
+      name: 'Dove: Done with Gentle',
       shortName: 'Dove',   // used in the bottom nav bar
       category: 'Art Direction | Concept | Copywriting',
       year: '2025',
 
       cardDescription: 'The softest brand on the shelf stops playing nice, in a city that never did.',
 
-      metaDescription: 'Dove — Done with Gentle: the softest brand on the shelf stops playing nice, in a city that never did. People eat Dove, and we don\'t explain why.',
+      metaDescription: 'Dove: Done with Gentle. The softest brand on the shelf stops playing nice, in a city that never did. People eat Dove, and we don\'t explain why.',
 
       // Custom labels for the intro blocks (instead of Brief / Insight / Strategy)
       introBlocks: [

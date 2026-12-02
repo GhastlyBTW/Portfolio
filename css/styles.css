@@ -3547,3 +3547,23 @@ body.detail-active .detail-bottom-bar {
 @media (max-width: 768px) {
   video.gallery-video-narrow { width: 100% !important; }
 }
+
+/* ==================== MOBILE HOME: FULL-BLEED, IMAGES ONLY ==================== */
+@media (max-width: 768px) {
+  body.index-active .content { padding: 0; }
+  #index-view .project-card { padding: 0; overflow: visible; }
+  #index-view .thumbnail {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  #index-view .thumbnail img { border-radius: 0; }
+  /* Just the images, one after another: no titles, copy or gaps */
+  #index-view .card-info { display: none; }
+}
+
+/* ==================== TOUCH SCREENS: NO CUSTOM CURSOR ==================== */
+/* There is no mouse to follow, so the circle would sit stuck in the corner */
+@media (hover: none), (pointer: coarse) {
+  .cursor { display: none !important; }
+}
