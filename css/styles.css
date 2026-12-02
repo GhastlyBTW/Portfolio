@@ -3628,25 +3628,47 @@ body.detail-active .detail-bottom-bar {
   }
 }
 
-/* ==================== ABOUT: FULL-BLEED HEADSHOT ==================== */
-body.about-active { overflow-x: clip; }
-.headshot-panel {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
+
+/* ==================== MENU: SPACING, SOCIAL ICONS, SCROLL LOCK ==================== */
+/* More breathing room between project titles */
+.mobile-menu-projects { gap: 18px; }
+.mobile-menu-project-link { line-height: 1.15; text-wrap: balance; }
+
+/* Email / CV / About on one row; Instagram + LinkedIn icons on the row below */
+.mobile-menu-contact { margin-bottom: 22px; }
+.mobile-menu-social {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
 }
-.headshot-img {
-  width: 100%;
-  max-width: none;
-  height: min(88vh, 80vw);
-  object-fit: cover;
-  object-position: 50% 45%;
-  border-radius: 0;
+.mobile-menu-social-icon {
+  display: flex;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
 }
+.mobile-menu-social-icon:hover { opacity: 1; }
+.mobile-menu-social-icon img { display: block; width: 32px; height: 32px; }
+
+/* Page behind the open menu can't scroll or steal taps */
+/* Only the outer html element: hiding overflow on <body> breaks the sticky top bar */
+html.menu-open { overflow: hidden; }
+.mobile-menu { overscroll-behavior: contain; touch-action: pan-y; }
+
+/* ==================== PROJECT TITLES: NO LONE WORDS ==================== */
+/* Lines are balanced to similar lengths; the last two words of each part are
+   glued together in main.js, so a line never ends on a single word. */
+.project-display-name {
+  text-wrap: balance;
+  font-size: clamp(28px, 3.4vw, 64px); /* slightly smaller so titles fit the column in 2–3 even lines */
+}
+
+/* ==================== ABOUT PAGE ==================== */
+/* The CV on the About page already sits under the bio, so drop its repeat intro paragraph */
+#about-view .about-cv-panel .cv-about-right { display: none; }
+
+/* Phone: close the big gap between the social icons and "What I'm listening to" */
 @media (max-width: 768px) {
-  .headshot-img {
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-position: 50% 40%;
-  }
+  #about-view .music-panel { margin-top: -24px; }
 }

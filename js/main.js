@@ -884,7 +884,22 @@ function renderSplitDetail(gallery, project, copy, index, images) {
   const displayName = document.createElement('h1');
   displayName.className = 'project-display-name anim-slide-left';
   displayName.style.animationDelay = '80ms';
-  displayName.textContent = copy.name;
+  // "Polaroid: Frame the Moment" -> brand on one line, campaign on the next,
+  // so the campaign name never breaks with a lone word on its own line
+  const colonAt = copy.name.indexOf(': ');
+  if (colonAt > 0) {
+    const brand = document.createElement('span');
+    brand.className = 'pdn-brand';
+    // Glue the last two words of the campaign name so the title never ends on one lonely word
+    const noWidow = (s) => s.replace(/ (\S+)$/, ' $1');
+    brand.textContent = copy.name.slice(0, colonAt + 1);
+    const campaign = document.createElement('span');
+    campaign.className = 'pdn-campaign';
+    campaign.textContent = noWidow(copy.name.slice(colonAt + 2));
+    displayName.append(brand, ' ', campaign);
+  } else {
+    displayName.textContent = copy.name;
+  }
 
   introLeft.appendChild(metaLine);
   introLeft.appendChild(displayName);
@@ -1827,9 +1842,36 @@ function initHamburger() {
   const hamburger = document.getElementById('hamburger');
   const menu = document.getElementById('mobile-menu');
 
+  // While the menu is open, freeze the page behind it so taps land on the menu
+  // instead of being eaten by a background scroll (most noticeable on iPhones).
+  // (The page is held in place rather than moved, so the sticky top bar with
+  // the close button stays on screen wherever the menu was opened from.)
+  let _menuScrollY = 0;
+  function lockScroll() {
+    _menuScrollY = window.scrollY;
+    document.documentElement.classList.add('menu-open');
+    document.body.classList.add('menu-open');
+  }
+  function unlockScroll() {
+    if (!document.body.classList.contains('menu-open')) return;
+    document.documentElement.classList.remove('menu-open');
+    document.body.classList.remove('menu-open');
+    // Closing the menu puts you back exactly where you were on the page
+    if (window.scrollY !== _menuScrollY) window.scrollTo(0, _menuScrollY);
+  }
+  // iOS ignores overflow:hidden for finger drags, so block drags on the page
+  // while the menu is open (the menu itself can still scroll if it's taller than the screen).
+  document.addEventListener('touchmove', (e) => {
+    if (!menu.classList.contains('open')) return;
+    const menuScrolls = menu.scrollHeight > menu.clientHeight + 1;
+    if (menuScrolls && menu.contains(e.target)) return;
+    e.preventDefault();
+  }, { passive: false });
+
   function closeMenu() {
     hamburger.classList.remove('open');
     menu.classList.remove('open');
+    unlockScroll();
   }
 
   // Build project links section
@@ -1853,29 +1895,44 @@ function initHamburger() {
   });
   menu.appendChild(projectSection);
 
-  // Build contact links section
+  // Build contact links: Email / CV / About as text on one row,
+  // then the Instagram and LinkedIn icons (same as the About page) on the row below
   const contactSection = document.createElement('div');
   contactSection.className = 'mobile-menu-contact';
+  const socialSection = document.createElement('div');
+  socialSection.className = 'mobile-menu-social';
   const _menuContactLinks = {};
   [
     { label: 'Email', key: 'email', href: 'mailto:branden.chi.07@gmail.com', external: false },
     { label: 'CV',    key: 'cv',    href: '#', external: false, action: () => transitionTo(() => showCV()) },
     { label: 'About', key: 'about', href: '#', external: false, action: () => transitionTo(() => showAbout()) },
-    { label: 'Instagram', key: 'instagram', href: 'https://www.instagram.com/brand.en_/', external: true },
-    { label: 'LinkedIn',  key: 'linkedin',  href: 'https://www.linkedin.com/in/branden-chi-360a06298', external: true },
-  ].forEach(({ label, key, href, external, action }) => {
+    { label: 'Instagram', key: 'instagram', href: 'https://www.instagram.com/brand.en_/', external: true, icon: 'assets/icons/instagram.png' },
+    { label: 'LinkedIn',  key: 'linkedin',  href: 'https://www.linkedin.com/in/branden-chi-360a06298', external: true, icon: 'assets/icons/linkedin.png' },
+  ].forEach(({ label, key, href, external, action, icon }) => {
     const a = document.createElement('a');
     a.href = href;
-    a.textContent = label;
+    if (icon) {
+      a.className = 'mobile-menu-social-icon';
+      a.setAttribute('aria-label', label);
+      const img = document.createElement('img');
+      img.src = icon;
+      img.alt = label;
+      img.width = 32;
+      img.height = 32;
+      a.appendChild(img);
+    } else {
+      a.textContent = label;
+    }
     if (external) { a.target = '_blank'; a.rel = 'noopener'; }
     a.addEventListener('click', (e) => {
       if (action) { e.preventDefault(); closeMenu(); action(); }
       else closeMenu();
     });
-    contactSection.appendChild(a);
+    (icon ? socialSection : contactSection).appendChild(a);
     _menuContactLinks[key] = a;
   });
   menu.appendChild(contactSection);
+  menu.appendChild(socialSection);
 
   // Take Me Home button
   const homeBtn = document.createElement('button');
@@ -1908,8 +1965,10 @@ function initHamburger() {
 
   hamburger.addEventListener('click', () => {
     updateMenuActive();
-    hamburger.classList.toggle('open');
-    menu.classList.toggle('open');
+    const opening = !menu.classList.contains('open');
+    hamburger.classList.toggle('open', opening);
+    menu.classList.toggle('open', opening);
+    if (opening) lockScroll(); else unlockScroll();
   });
 
   const aboutBack = document.getElementById('about-back-link');
