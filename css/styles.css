@@ -3567,3 +3567,61 @@ body.detail-active .detail-bottom-bar {
 @media (hover: none), (pointer: coarse) {
   .cursor { display: none !important; }
 }
+
+/* ==================== MOBILE CASE STUDY: ACCORDION, SMALLER COPY, FULL-BLEED MEDIA ==================== */
+@media (max-width: 860px) {
+  /* Body copy a touch smaller */
+  .project-intro-brief,
+  .section-text {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Brief / Insight / Strategy: tap a heading to open or close it */
+  .project-intro-item-header {
+    justify-content: space-between;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .project-intro-item-header::after {
+    content: '+';
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.65);
+    transition: transform 0.3s ease;
+  }
+  .project-intro-item.is-open .project-intro-item-header::after {
+    transform: rotate(45deg);
+  }
+  .project-intro-item-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding-bottom: 0;
+    transition: grid-template-rows 0.35s ease, padding-bottom 0.35s ease;
+  }
+  .project-intro-item-body > * {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .project-intro-item.is-open .project-intro-item-body {
+    grid-template-rows: 1fr;
+    padding-bottom: 18px;
+  }
+
+  /* Every project photo and video runs edge to edge */
+  .project-intro-right,
+  .section-right {
+    margin-left: -24px;
+    margin-right: -24px;
+  }
+  .project-intro-right img,
+  .section-right img,
+  .section-right .gallery-img-row img,
+  .section-right video,
+  .gallery-video-wrap video {
+    border-radius: 0;
+    clip-path: none;
+  }
+}

@@ -902,9 +902,23 @@ function renderSplitDetail(gallery, project, copy, index, images) {
 
     const item = document.createElement('div');
     item.className = 'project-intro-item';
+    // On phones these collapse into an accordion: Insight starts open,
+    // the rest start closed. On desktop everything stays open (CSS).
+    if (label === 'Insight') item.classList.add('is-open');
 
     const header = document.createElement('div');
     header.className = 'project-intro-item-header';
+    header.setAttribute('role', 'button');
+    header.setAttribute('tabindex', '0');
+    header.setAttribute('aria-expanded', item.classList.contains('is-open') ? 'true' : 'false');
+    const toggle = () => {
+      const open = item.classList.toggle('is-open');
+      header.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    header.addEventListener('click', toggle);
+    header.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
 
     const lbl = document.createElement('span');
     lbl.className = 'project-intro-item-label';
