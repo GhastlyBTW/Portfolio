@@ -1771,14 +1771,10 @@ body.about-active .sidebar-socials {
   padding-bottom: 20px;
 }
 
-.mobile-back a {
-  font-size: 14px;
-  color: var(--text-muted);
-  transition: opacity 0.2s ease;
-}
-
-.mobile-back a:hover {
-  opacity: 0.6;
+/* The About page back button reuses the menu's white "Take Me Home" pill (.mobile-menu-home-btn) */
+.mobile-back .mobile-menu-home-btn {
+  display: inline-block;
+  text-decoration: none;
 }
 
 .hamburger.open span:nth-child(1) {
@@ -3629,5 +3625,28 @@ body.detail-active .detail-bottom-bar {
   .gallery-video-wrap video {
     border-radius: 0;
     clip-path: none;
+  }
+}
+
+/* ==================== ABOUT: FULL-BLEED HEADSHOT ==================== */
+body.about-active { overflow-x: clip; }
+.headshot-panel {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+.headshot-img {
+  width: 100%;
+  max-width: none;
+  height: min(88vh, 80vw);
+  object-fit: cover;
+  object-position: 50% 45%;
+  border-radius: 0;
+}
+@media (max-width: 768px) {
+  .headshot-img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-position: 50% 40%;
   }
 }
