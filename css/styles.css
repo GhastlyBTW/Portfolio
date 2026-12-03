@@ -3697,7 +3697,12 @@ html.menu-open { overflow: hidden; }
   line-height: 1.3;
 }
 .contact-tagline-light { font-family: var(--font-body); font-weight: 400; }
-.contact-tagline-bold { font-family: var(--font-display); font-weight: 500; }
+.contact-tagline-bold {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic; /* same Fansan italic as the BRANDEN CHI name */
+  font-size: 1.3em;
+}
 
 .contact-lines {
   margin-top: clamp(56px, 8vw, 120px);
