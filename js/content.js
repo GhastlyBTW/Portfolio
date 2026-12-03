@@ -9,7 +9,7 @@ const CONTENT = {
   contact: {
     taglineLight: 'Inspiring',
     taglineBold: 'Creativity',
-    phone: '',
+    phone: '+1 (302) 922-0826',
     email: 'branden.chi.07@gmail.com',
     handle: '@brand.en_',
     instagram: 'https://www.instagram.com/brand.en_/',

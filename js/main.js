@@ -1055,13 +1055,7 @@ function createContactFooter() {
     lines.appendChild(link('contact-big', 'tel:' + c.phone.replace(/[^+\d]/g, ''), c.phone));
   }
   if (c.email) lines.appendChild(link('contact-big', 'mailto:' + c.email, c.email));
-  if (c.handle) {
-    const social = el('div', 'contact-social');
-    const labels = el('div', 'contact-social-labels');
-    labels.append(link('contact-small-link', c.instagram, 'Instagram', true), link('contact-small-link', c.linkedin, 'LinkedIn', true));
-    social.append(labels, link('contact-big', c.instagram, c.handle, true));
-    lines.appendChild(social);
-  }
+  if (c.handle) lines.appendChild(link('contact-big', c.instagram, c.handle, true));
   footer.appendChild(lines);
 
   const bottom = el('div', 'contact-bottom');
