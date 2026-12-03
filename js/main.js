@@ -152,7 +152,8 @@ const projects = [
     sections: [
       { blocks: [
         { type: 'img', idx: 0 },
-        { type: 'row', indices: [3, 4] },   // billboards two-up (stack on mobile)
+        { type: 'img', idx: 3 },            // billboard: girl (full width)
+        { type: 'img', idx: 4 },            // billboard: guy (full width)
         { type: 'img', idx: 1 },
         { type: 'img', idx: 2 },   // animation stays last
       ] },
