@@ -7,8 +7,6 @@ const CONTENT = {
   // Big contact footer at the bottom of project pages, About and CV.
   // Leave phone empty ('') to hide that line.
   contact: {
-    taglineLight: 'Inspiring',
-    taglineBold: 'Creativity',
     phone: '+1 (302) 922-0826',
     email: 'branden.chi.07@gmail.com',
     handle: '@brand.en_',

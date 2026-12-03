@@ -1046,10 +1046,6 @@ function createContactFooter() {
   const footer = el('footer', 'contact-footer');
   footer.setAttribute('aria-label', 'Contact');
 
-  const tagline = el('p', 'contact-tagline');
-  tagline.append(el('span', 'contact-tagline-light', c.taglineLight), ' ', el('span', 'contact-tagline-bold', c.taglineBold));
-  footer.appendChild(tagline);
-
   const lines = el('div', 'contact-lines');
   if (c.phone) {
     lines.appendChild(link('contact-big', 'tel:' + c.phone.replace(/[^+\d]/g, ''), c.phone));
