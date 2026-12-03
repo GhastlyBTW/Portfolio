@@ -4,6 +4,20 @@
 
 const CONTENT = {
 
+  // Big contact footer at the bottom of project pages, About and CV.
+  // Leave phone empty ('') to hide that line.
+  contact: {
+    taglineLight: 'Inspiring',
+    taglineBold: 'Creativity',
+    phone: '',
+    email: 'branden.chi.07@gmail.com',
+    handle: '@brand.en_',
+    instagram: 'https://www.instagram.com/brand.en_/',
+    linkedin: 'https://www.linkedin.com/in/branden-chi-360a06298',
+    bottomLeft: 'Art Director',
+    bottomRight: 'New York City',
+  },
+
   // Rotating greeting shown on the index page
   greetings: [
     'Good day!',

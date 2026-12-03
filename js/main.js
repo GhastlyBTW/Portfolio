@@ -1019,8 +1019,66 @@ function renderSplitDetail(gallery, project, copy, index, images) {
   });
 
   renderNextProjectFooter(gallery, index);
+  gallery.appendChild(createContactFooter());
   observeAnimations(gallery);
   initDividerScroll();
+}
+
+// ==================== CONTACT FOOTER ====================
+// Big phone / email / handle block at the bottom of project pages, About and CV.
+// Built in JS (not in the HTML) so the private Mother page, which copies the CV
+// markup from index.html, doesn't pick it up.
+function createContactFooter() {
+  const c = CONTENT.contact || {};
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  const link = (cls, href, text, external) => {
+    const a = el('a', cls, text);
+    a.href = href;
+    if (external) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+
+  const footer = el('footer', 'contact-footer');
+  footer.setAttribute('aria-label', 'Contact');
+
+  const tagline = el('p', 'contact-tagline');
+  tagline.append(el('span', 'contact-tagline-light', c.taglineLight), ' ', el('span', 'contact-tagline-bold', c.taglineBold));
+  footer.appendChild(tagline);
+
+  const lines = el('div', 'contact-lines');
+  if (c.phone) {
+    lines.appendChild(link('contact-big', 'tel:' + c.phone.replace(/[^+\d]/g, ''), c.phone));
+  }
+  if (c.email) lines.appendChild(link('contact-big', 'mailto:' + c.email, c.email));
+  if (c.handle) {
+    const social = el('div', 'contact-social');
+    const labels = el('div', 'contact-social-labels');
+    labels.append(link('contact-small-link', c.instagram, 'Instagram', true), link('contact-small-link', c.linkedin, 'LinkedIn', true));
+    social.append(labels, link('contact-big', c.instagram, c.handle, true));
+    lines.appendChild(social);
+  }
+  footer.appendChild(lines);
+
+  const bottom = el('div', 'contact-bottom');
+  bottom.append(el('span', '', c.bottomLeft), el('span', '', c.bottomRight));
+  footer.appendChild(bottom);
+
+  return footer;
+}
+
+function initStaticContactFooters() {
+  const aboutView = document.getElementById('about-view');
+  if (aboutView) {
+    const back = aboutView.querySelector('.mobile-back');
+    aboutView.insertBefore(createContactFooter(), back || null);
+  }
+  const cvView = document.getElementById('cv-view');
+  if (cvView) cvView.appendChild(createContactFooter());
 }
 
 function renderNextProjectFooter(container, currentIndex) {
@@ -2511,6 +2569,8 @@ function initCursor() {
 window.addEventListener('resize', () => { _cachedCardW = 0; }, { passive: true });
 
 document.addEventListener('DOMContentLoaded', () => {
+  initStaticContactFooters();
+
   // Populate copy from content.js
   const bioEl = document.querySelector('.about-bio');
   if (bioEl && CONTENT.about && CONTENT.about.bio) {
